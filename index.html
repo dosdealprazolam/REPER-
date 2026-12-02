@@ -3,167 +3,452 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>REPER | Productos para animales exóticos</title>
+<title>REPER | Nutrición, Salud y Productos Veterinarios para Reptiles en Perú</title>
+<meta name="description" content="Especialistas en salud, nutrición clínica, suplementos y equipamiento para reptiles en Perú. Calcio con D3, luz UBV, alimento vivo y presas congeladas bioseguras para herpetofauna.">
+<meta name="keywords" content="productos veterinarios reptiles, comida reptiles peru, calcio reptiles D3, luz UBV reptiles, alimento congelado serpientes, alimento vivo pogona gecko, terrarios arequipa lima">
+<meta name="theme-color" content="#14868B">
+
+<!-- Open Graph / Redes Sociales -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="REPER | Nutrición y Salud Veterinaria para Reptiles">
+<meta property="og:description" content="Productos veterinarios formulados para reptiles y animales exóticos en Perú: suplementos, luz UBV, control térmico, alimento vivo y congelado bioseguro.">
+<meta property="og:image" content="img/logo.png">
+
+<!-- Favicon y Fuentes -->
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+
+<!-- Datos Estructurados JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VeterinaryCare",
+  "name": "REPER - Nutrición y Salud para Reptiles",
+  "description": "Venta y formulación de productos veterinarios, suplementos, iluminación UVB y alimentación especializada para reptiles y fauna exótica.",
+  "telephone": "+51967629555",
+  "areaServed": "PE",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Arequipa",
+    "addressRegion": "Arequipa",
+    "addressCountry": "PE"
+  },
+  "url": "https://reperu.com"
+}
+</script>
 </head>
 <body>
-<div class="bn" id="bn"></div>
+<!-- Barra de Anuncio Superior -->
+<div class="bn" id="bn">
+  <span>🦎 <b>Especialistas Veterinarios en Reptiles</b> | Envíos a todo el Perú | Asesoría en nutrición y prevención metabólica (MBD) al WhatsApp: <b>967 629 555</b></span>
+</div>
+
+<!-- Header de Navegación -->
 <header>
-  <div class="w">
-    <a href="#" aria-label="REPER" class="logo-link">
-      <img src="img/logo.png" alt="REPER Logo" class="lg">
+  <div class="w header-container">
+    <a href="#" aria-label="Inicio REPER" class="logo-link">
+      <img src="img/logo.png" alt="REPER - Salud y Nutrición para Reptiles" class="lg">
     </a>
-    <nav>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#congelado">Congelado</a>
+
+    <!-- Navegación de escritorio -->
+    <nav class="nav-desktop" aria-label="Menú principal">
+      <a href="#catalogo">Catálogo Veterinario</a>
+      <a href="#protocolos">Guía de Salud</a>
+      <a href="#ubv">Fotobiología UBV</a>
+      <a href="#congelado">Presas Bioseguras</a>
       <a href="#importaciones">Importaciones</a>
-      <a href="#ubv">Luz UBV</a>
       <a href="#nosotros">Nosotros</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#contacto">Sedes & Contacto</a>
     </nav>
-    <a class="b s" id="wa2" target="_blank" rel="noopener">WhatsApp</a>
+
+    <div class="header-actions">
+      <!-- Botón de apertura de cotizador / pedido -->
+      <button class="cart-trigger" id="cartTrigger" aria-label="Ver lista de pedido">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <a class="b s wa-nav-btn" id="wa2" target="_blank" rel="noopener">
+        <span>Pedir por WhatsApp</span>
+      </a>
+
+      <!-- Botón de menú hamburguesa móvil -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil desplegable -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#catalogo" class="m-link">Catálogo Veterinario</a>
+    <a href="#protocolos" class="m-link">Guía y Protocolos de Salud</a>
+    <a href="#ubv" class="m-link">Fotobiología UBV</a>
+    <a href="#congelado" class="m-link">Presas Bioseguras</a>
+    <a href="#importaciones" class="m-link">Importaciones a Granel</a>
+    <a href="#nosotros" class="m-link">Garantía Veterinaria</a>
+    <a href="#contacto" class="m-link">Sedes y Contacto</a>
+    <div class="mobile-nav-footer">
+      <a class="b" id="waMobile" target="_blank" rel="noopener">Consultar a un especialista</a>
+    </div>
   </div>
 </header>
+
 <main>
+  <!-- Hero Section enfocado en Reptiles y Bienestar Veterinario -->
   <div class="hero">
     <div class="w hg">
       <div>
-        <span class="k" id="k"></span>
-        <h1>Todo para tus animales exóticos, hecho en Perú</h1>
-        <p class="lead">Formulamos, fabricamos e importamos a granel para reptiles, peces y más. Calidad profesional a precios que cualquier criador puede pagar.</p>
+        <div class="k-wrap">
+          <span class="k" id="k"><span class="flag"></span> Formulación Veterinaria 100% Peruana</span>
+          <span class="k-tag">Especialistas en Reptiles</span>
+        </div>
+        <h1>Nutrición clínica y salud veterinaria para tus reptiles</h1>
+        <p class="lead">Formulaciones bioactivas, suplementación con grado veterinario, fotobiología UBV y presas bioseguras. Creado para criadores, herpetólogos, clínicas y cuidadores responsables en todo el Perú.</p>
+        
+        <!-- Indicadores de confianza veterinaria -->
+        <div class="vet-trust-pills">
+          <span class="pill-item">✓ Prevención de MBD (Enf. Ósea)</span>
+          <span class="pill-item">✓ Presas microbiológicamente seguras</span>
+          <span class="pill-item">✓ Asesoría personalizada por especie</span>
+        </div>
+
         <div class="bt">
-          <a class="b" href="#catalogo">Ver catálogo</a>
-          <a class="b o" id="wa0" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          <a class="b" href="#catalogo">Explorar Catálogo Especializado</a>
+          <a class="b o" id="wa0" target="_blank" rel="noopener">Consulta Veterinaria por WhatsApp</a>
         </div>
       </div>
-      <!-- Carrusel automático de imágenes con texto dinámico -->
+
+      <!-- Carrusel automático del Hero con texto dinámico -->
       <div class="ha">
         <div class="hero-carousel" id="heroCarousel">
-          <img src="img/carrusel/imagen1.png" alt="Alimento REPER" class="carousel-img active" data-texto="Alimento desde &lt;b&gt;S/ 12&lt;/b&gt; el kg" loading="lazy">
-          <img src="img/carrusel/imagen2.png" alt="Suplementos REPER" class="carousel-img" data-texto="Suplementos desde &lt;b&gt;S/ 36&lt;/b&gt;" loading="lazy">
-          <img src="img/carrusel/imagen3.png" alt="Equipamiento REPER" class="carousel-img" data-texto="Iluminación UBV desde &lt;b&gt;S/ 45&lt;/b&gt;" loading="lazy">
+          <img src="img/carrusel/imagen1.png" alt="Nutrición y suplementación para reptiles REPER" class="carousel-img active" data-texto="Nutrición y balanceados desde <b>S/ 12</b> el kg" loading="eager">
+          <img src="img/carrusel/imagen2.png" alt="Calcio y suplementos veterinarios REPER" class="carousel-img" data-texto="Suplementos y Calcio puro desde <b>S/ 36</b>" loading="lazy">
+          <img src="img/carrusel/imagen3.png" alt="Equipamiento térmico y UBV REPER" class="carousel-img" data-texto="Fotobiología e Iluminación UBV desde <b>S/ 45</b>" loading="lazy">
         </div>
-        <div class="c2" id="heroBadgeText">Alimento desde <b>S/ 12</b> el kg</div>
+        <div class="c2" id="heroBadgeText">Nutrición y balanceados desde <b>S/ 12</b> el kg</div>
       </div>
     </div>
   </div>
 
-  <section style="padding:48px 0 0">
+  <!-- Píldora / Banner dinámico de conocimiento herpetológico y veterinario -->
+  <section style="padding:40px 0 0">
     <div class="w">
-      <div class="rt" id="rb" role="region" aria-label="Información destacada">
+      <div class="rt" id="rb" role="region" aria-label="Consejo de salud veterinaria para reptiles">
         <div class="rt-bg" id="rtBg"></div>
-        <div class="sl" id="rs"><h3 id="rn"></h3><p id="rx"></p></div>
+        <div class="sl" id="rs">
+          <div class="rt-badge">Salud & Herpetología</div>
+          <h3 id="rn"></h3>
+          <p id="rx"></p>
+        </div>
         <div class="rd">
-          <div></div>
-          <button class="b o s" id="rv">Ver productos</button>
+          <span class="rd-hint">💡 Cuidamos cada detalle clínico de tu terrario</span>
+          <button class="b o s" id="rv">Ver soluciones en catálogo</button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Sección Catálogo con Búsqueda en Vivo, Filtros por Categoría y Carrito Rápido -->
   <section id="catalogo" style="padding-top:56px">
     <div class="w">
-      <h2>Catálogo</h2>
-      <p class="sub">Precios en soles. Escríbenos por WhatsApp para pedidos por mayor y menor.</p>
-      <div class="ch" id="ch"></div>
-      <div class="gr" id="gr"></div>
-    </div>
-  </section>
+      <div class="catalogo-header">
+        <div>
+          <h2>Catálogo de Productos Veterinarios</h2>
+          <p class="sub">Formulaciones terapéuticas, suplementos preventivos, presas y tecnología de hábitat para reptiles. Precios en Soles (S/). Envíos a nivel nacional.</p>
+        </div>
+        <!-- Barra de búsqueda en vivo -->
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Buscar por producto, síntoma o especie (ej. Calcio, UBV, Gecko, Serpiente)..." aria-label="Buscar productos">
+          <button id="clearSearch" class="clear-search" style="display:none;" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+      </div>
 
-  <section id="ubv" style="padding-top:0">
-    <div class="w">
-      <h2>Luz UBV Tropical para reptiles</h2>
-      <p class="sub">Lámpara de 20 W o 25 W a S/ 55 (por mayor S/ 35) para caimanes, lagartos y otros reptiles tropicales.</p>
-      <div class="ug" id="ug">
-        <a href="#catalogo" data-cat="luz" class="ubv-link"><img src="img/ubv_1.png" alt="Luz UBV Tropical 1" loading="lazy"></a>
-        <a href="#catalogo" data-cat="luz" class="ubv-link"><img src="img/ubv_2.png" alt="Luz UBV Tropical 2" loading="lazy"></a>
+      <!-- Filtros de categoría -->
+      <div class="ch" id="ch"></div>
+
+      <!-- Contador de resultados -->
+      <div class="results-meta" id="resultsMeta"></div>
+
+      <!-- Grid de productos -->
+      <div class="gr" id="gr"></div>
+
+      <!-- Mensaje cuando no hay resultados -->
+      <div id="noResults" class="no-results" style="display:none;">
+        <p>No se encontraron productos que coincidan con tu búsqueda.</p>
+        <button class="b s" id="resetFiltersBtn">Restablecer filtros</button>
       </div>
     </div>
   </section>
 
-  <section id="congelado" style="padding-top:0">
+  <!-- Sección Especializada: Fotobiología y Prevención de EOM/MBD -->
+  <section id="ubv" style="padding-top:40px">
     <div class="w">
-      <h2>Alimento congelado</h2>
-      <p class="sub">Presas listas para descongelar y ofrecer.</p>
+      <div class="ubv-container">
+        <div class="ubv-info">
+          <span class="tag-accent">Fotobiología Clínica</span>
+          <h2>Luz UBV & UVA: Prevención Crítica de Enfermedad Ósea Metabólica</h2>
+          <p class="sub">Los reptiles diurnos no pueden sintetizar adecuadamente la vitamina D3 sin radiación ultravioleta B (290–320 nm). Sin ella, el calcio dietético no se absorbe en el tracto intestinal, derivando en deformidades óseas, temblores y letargia.</p>
+          
+          <ul class="vet-checklist">
+            <li><b>Lámparas UBV Tropicales (20W / 25W):</b> Espectro seguro para geckos diurnos, camaleones, tortugas y lagartos.</li>
+            <li><b>Precios Accesibles:</b> S/ 55 por unidad | Precio para criadores y veterinarias por mayor a S/ 35.</li>
+            <li><b>Asesoría en Distancia Focal:</b> Consulta con nuestro equipo la altura correcta de instalación para evitar quemaduras dérmicas o fotoqueratitis.</li>
+          </ul>
+
+          <div class="ubv-actions">
+            <a href="#catalogo" data-cat="luz" class="b ubv-filter-btn">Ver Equipos de Luz y Calor</a>
+            <a class="b o" id="waUbv" target="_blank" rel="noopener">Consultar requerimiento por especie</a>
+          </div>
+        </div>
+
+        <div class="ug" id="ug">
+          <a href="#catalogo" data-cat="luz" class="ubv-link" title="Ver Lámpara UBV Tropical 20W">
+            <img src="img/ubv_1.png" alt="Lámpara UBV Tropical 20W para reptiles" loading="lazy">
+            <span class="img-badge">UBV 20W Tropical</span>
+          </a>
+          <a href="#catalogo" data-cat="luz" class="ubv-link" title="Ver Lámpara UBV Tropical 25W">
+            <img src="img/ubv_2.png" alt="Lámpara UBV Tropical 25W para reptiles" loading="lazy">
+            <span class="img-badge">UBV 25W Tropical</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Alimento Congelado y Bioseguridad -->
+  <section id="congelado" style="padding-top:40px">
+    <div class="w">
+      <div class="section-title-wrap">
+        <span class="tag-accent">Nutrición Segura</span>
+        <h2>Presas Congeladas Libres de Patógenos</h2>
+        <p class="sub">La alimentación con presas vivas no controladas expone a tus serpientes y reptiles a mordeduras graves y parásitos internos. Nuestras presas son sacrificadas éticamente con métodos humanitarios y ultracongeladas para garantizar bioseguridad absoluta.</p>
+      </div>
       <div id="fz"></div>
     </div>
   </section>
 
-  <section id="importaciones" style="padding-top:0">
+  <!-- Sección Protocolos Veterinarios y Cuidado en Casa -->
+  <section id="protocolos" style="padding-top:40px">
     <div class="w">
-      <h2>Importaciones REPER</h2>
-      <p class="sub">Traemos productos del extranjero y los vendemos a granel para que pagues menos.</p>
-      <div class="im">
-        <p>Consulta qué productos de importación tenemos disponibles y pide los que necesites, por mayor o por menor.</p>
-        <a class="b" id="wa3" target="_blank" rel="noopener">Consultar importaciones</a>
+      <div class="section-title-wrap text-center">
+        <span class="tag-accent">Guía Clínica</span>
+        <h2>Pilares Veterinarios para la Salud del Reptil</h2>
+        <p class="sub" style="margin: 8px auto 32px; text-align: center;">4 factores esenciales que todo tutor y criador de herpetofauna debe supervisar diariamente.</p>
+      </div>
+
+      <div class="protocols-grid">
+        <div class="protocol-card">
+          <div class="p-icon">🦴</div>
+          <h3>1. Ratio Calcio:Fósforo (2:1)</h3>
+          <p>Un exceso de fósforo bloquea la captación de calcio. Usa nuestro Calcio puro sin fósforo en animales con dieta de insectos, y enriquece siempre las presas con técnica de <i>gut-loading</i> previo.</p>
+        </div>
+
+        <div class="protocol-card">
+          <div class="p-icon">☀️</div>
+          <h3>2. Gradiente Térmico & Basking</h3>
+          <p>Los reptiles son ectotermos: su sistema digestivo e inmunológico se detiene si no alcanzan su temperatura óptima de preferencia. Crea una zona caliente de asoleo y un extremo fresco de refugio.</p>
+        </div>
+
+        <div class="protocol-card">
+          <div class="p-icon">💧</div>
+          <h3>3. Hidratación & Ecdisis (Muda)</h3>
+          <p>La retención de muda en dedos y cola causa necrosis. Proporciona microclimas húmedos en el terrario y apoya la salud de la piel con nuestro colágeno hidrolizado veterinario.</p>
+        </div>
+
+        <div class="protocol-card">
+          <div class="p-icon">🛡️</div>
+          <h3>4. Bioseguridad & Cuarentena</h3>
+          <p>Evita presas de procedencia desconocida. Limpia comederos y bebederos periódicamente y monitorea heces para descartar coccidios, criptosporidios y flagelados.</p>
+        </div>
+      </div>
+
+      <!-- Acordeón interactivo de Preguntas Frecuentes Veterinarias -->
+      <div class="faq-container">
+        <h3 class="faq-title">Preguntas Frecuentes sobre Nutrición y Manejo</h3>
+        
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>¿Con qué frecuencia debo suplementar calcio a mi reptil?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>En juveniles y hembras gestantes, se recomienda espolvorear el alimento de 3 a 4 veces por semana. En adultos en mantenimiento, de 1 a 2 veces por semana suele ser suficiente, ajustando según especie (diurna con UBV vs. nocturna) y dieta.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>¿Cómo se descongela un ratón de forma segura?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>Nunca uses microondas. Coloca la presa en una bolsa hermética sumergida en agua fría hasta que ablande, y finaliza unos minutos en agua tibia (38 °C) para simular el calor corporal natural antes de ofrecerlo con pinzas.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>¿Qué es el "Gut-Loading" y por qué es fundamental?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>El "gut-loading" o carga intestinal consiste en alimentar a los insectos vivos (grillos, cucarachas, larvas) con nuestro balanceado <i>Insect Food</i> 24 a 48 horas antes de dárselos a tu reptil. Así el reptil absorbe los micronutrientes directamente del contenido estomacal de la presa.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>¿Hacen envíos a Lima y provincias de todo el Perú?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            <p>Sí, despachamos a diario a Lima y todas las regiones mediante agencias de carga certificadas (Olva, Shalom, Marvisur, etc.), asegurando empaquetado térmico seguro para alimento congelado e insumos delicados.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="nosotros" style="padding-top:0">
+  <!-- Importaciones y Venta a Granel -->
+  <section id="importaciones" style="padding-top:40px">
     <div class="w">
+      <div class="im">
+        <div>
+          <span class="tag-accent">Importaciones & Mayoreo</span>
+          <h2>Importaciones REPER: Calidad Clínica sin Intermediarios</h2>
+          <p>Importamos insumos veterinarios, controladores digitales, bombillas especializadas y balanceados a granel para criaderos zoológicos y tiendas de mascotas. Accede a precios especiales por volumen.</p>
+        </div>
+        <a class="b" id="wa3" target="_blank" rel="noopener">Consultar Precios por Mayor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Nosotros / Respaldo -->
+  <section id="nosotros" style="padding-top:40px">
+    <div class="w">
+      <div class="section-title-wrap">
+        <h2>El Estándar REPER en Herpetocultura</h2>
+        <p class="sub">Compromiso ético con la preservación y el cuidado integral de la fauna ectotérmica.</p>
+      </div>
       <div class="wy">
         <div>
-          <h3>100 % peruano</h3>
-          <p>Producimos y formulamos en Perú, con fórmulas propias para cada tipo de animal.</p>
+          <div class="wy-icon">🇵🇪</div>
+          <h3>100% Formulación Peruana</h3>
+          <p>Desarrollamos fórmulas adaptadas a la disponibilidad y necesidades biológicas de los reptiles en nuestro territorio, con control de lotes y trazabilidad.</p>
         </div>
         <div>
-          <h3>A granel y sin vueltas</h3>
-          <p>Fabricamos e importamos directo, por eso podemos ofrecerte precios muy bajos.</p>
+          <div class="wy-icon">🔬</div>
+          <h3>Grado Nutracéutico</h3>
+          <p>Enriquecemos nuestros balanceados con probióticos, prebióticos y complejos vitamínicos que fortalecen la flora intestinal y el sistema inmune.</p>
         </div>
         <div>
-          <h3>Cuidamos lo que amas</h3>
-          <p>Nutrición enriquecida con probióticos, prebióticos, vitaminas y minerales.</p>
+          <div class="wy-icon">🤝</div>
+          <h3>Asesoría Especializada</h3>
+          <p>No solo vendemos productos: te orientamos sobre parámetros de temperatura, fotoperiodo y dosis para asegurar la longevidad de tu reptil.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contacto" style="padding-top:0">
+  <!-- Contacto y Sedes -->
+  <section id="contacto" style="padding-top:40px">
     <div class="w">
       <div class="ct">
         <div>
-          <h2>Haz tu pedido hoy</h2>
-          <p>Reper Import, con sedes en Arequipa (Bustamante y Rivero), Ilo (Ccoritos, Alto Ilo Arenal) y Mollendo.</p>
-          <p>Teléfono y WhatsApp: <b>967 629 555</b></p>
+          <span class="tag-accent" style="color:#fff; border-color:rgba(255,255,255,0.4)">Atención Rápida</span>
+          <h2>Atención Veterinaria y Despachos Nacionales</h2>
+          <p>Coordina tus compras, resuelve dudas técnicas o solicita cotizaciones para tu criadero o veterinaria:</p>
+          <div class="sedes-list">
+            <p>📍 <b>Arequipa:</b> Sede Principal (José Luis Bustamante y Rivero)</p>
+            <p>📍 <b>Ilo:</b> Ccoritos / Alto Ilo Arenal</p>
+            <p>📍 <b>Mollendo:</b> Despachos costeros</p>
+            <p>🚚 <b>Envíos diarios:</b> Lima y provincias vía agencia con guía de seguimiento</p>
+          </div>
+          <p style="margin-top:16px;">Central Telefónica & WhatsApp: <b>+51 967 629 555</b></p>
         </div>
-        <div>
-          <a class="b" id="wa1" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <div class="ct-action">
+          <a class="b" id="wa1" target="_blank" rel="noopener">Conversar con un asesor</a>
+          <span class="ct-subtext">Respuesta rápida en horario de atención</span>
         </div>
       </div>
     </div>
   </section>
 </main>
 
+<!-- Footer Profesional -->
 <footer>
   <div class="w footer-content">
-    <div class="footer-col">
-      <img src="img/logo.png" alt="REPER Logo" style="height: 40px; width: auto; object-fit: contain; margin-bottom: 8px;">
-      <span>Cuidamos lo que amas. © 2026 Reper Import.</span>
+    <div class="footer-col brand-col">
+      <img src="img/logo.png" alt="REPER Logo" class="footer-logo">
+      <p class="footer-tagline">Nutrición y Salud Veterinaria para Reptiles y Animales Exóticos.<br>Cuidamos lo que amas con rigor científico.</p>
+      <span class="copyright">© 2026 Reper Import E.I.R.L. Todos los derechos reservados.</span>
     </div>
-    <div class="footer-col">
-      <span><b>Contacto:</b> <a href="mailto:contactanos@reperu.com" style="text-decoration: underline;">contactanos@reperu.com</a></span>
-      <span><b>Ventas:</b> <a href="mailto:ventas@reperu.com" style="text-decoration: underline;">ventas@reperu.com</a></span>
+    <div class="footer-col links-col">
+      <b>Líneas de Atención</b>
+      <span><a href="#catalogo">Suplementación & Calcio</a></span>
+      <span><a href="#ubv">Iluminación UBV y Calor</a></span>
+      <span><a href="#congelado">Alimento Congelado Bioseguro</a></span>
+      <span><a href="#protocolos">Protocolos de Salud MBD</a></span>
+    </div>
+    <div class="footer-col contact-col">
+      <b>Contacto Directo</b>
+      <span>WhatsApp: <a href="https://wa.me/51967629555" target="_blank" rel="noopener">+51 967 629 555</a></span>
+      <span>Consultas: <a href="mailto:contactanos@reperu.com">contactanos@reperu.com</a></span>
+      <span>Ventas por mayor: <a href="mailto:ventas@reperu.com">ventas@reperu.com</a></span>
     </div>
   </div>
 </footer>
 
-<!-- Botón flotante "Volver arriba" centrado en la parte inferior -->
+<!-- Modal / Cajón Lateral de Lista de Pedido (Carrito de WhatsApp) -->
+<div class="cart-drawer-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Resumen de pedido veterinario">
+  <div class="cart-header">
+    <div class="cart-title-wrap">
+      <h3>Mi Pedido Veterinario</h3>
+      <span class="cart-subtitle">Productos seleccionados</span>
+    </div>
+    <button class="cart-close" id="cartClose" aria-label="Cerrar pedido">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <p>No tienes productos en tu lista de pedido aún.</p>
+      <span>Haz clic en <b>"Añadir a lista"</b> en cualquier producto del catálogo para armar tu cotización.</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total-row">
+      <span>Subtotal estimado:</span>
+      <strong id="cartTotal">S/ 0</strong>
+    </div>
+    <p class="cart-note">El costo final de envío a provincia se coordina directamente por WhatsApp según tu ciudad.</p>
+    <a class="b w-100" id="sendCartWaBtn" target="_blank" rel="noopener">
+      <span>Enviar Pedido a WhatsApp</span>
+    </a>
+  </div>
+</aside>
+
+<!-- Barra flotante de cambio de modo (Claro / Oscuro) -->
+<div class="sw" id="sw" role="group" aria-label="Modo de pantalla">
+  <button data-tema="base" title="Modo Claro">☀️</button>
+  <button data-tema="dark" title="Modo Oscuro">🌙</button>
+</div>
+
+<!-- Botón flotante "Volver arriba" -->
 <a href="#" id="scrollTopBtn" class="scroll-top-float" aria-label="Volver arriba">
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
 </a>
 
-<!-- Barra de cambio de modo (Claro / Oscuro) - Ubicada justo encima de WhatsApp -->
-<div class="sw" id="sw" role="group" aria-label="Modo de pantalla">
-  <button data-tema="base">☀️</button>
-  <button data-tema="dark">🌙</button>
-</div>
-
 <!-- Botón flotante de WhatsApp a la derecha -->
-<a id="wa-float" class="wa-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<a id="wa-float" class="wa-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a un especialista en reptiles">
   <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.8.8 5.4 2.3 7.6L2.8 30l6.6-1.7C11.5 29.6 13.7 30 16 30c7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25c-2.2 0-4.3-.6-6.1-1.7l-.4-.3-4.3 1.1 1.2-4.2-.3-.5C5.8 19.9 5 18 5 16c0-6.1 4.9-11 11-11s11 4.9 11 11-4.9 11-11 11zm6.1-8.3c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7 0-.3-.2-1.4-.5-2.7-1.7-1-1-1.7-2.2-1.9-2.5-.2-.3 0-.5.2-.7.2-.2.3-.4.5-.6.2-.2.3-.3.5-.5.2-.2.2-.4.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.6-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7 0 1.6 1.2 3.1 1.3 3.3.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.5z"/></svg>
+  <span class="wa-tooltip">¿Consulta sobre tu reptil? Escríbenos</span>
 </a>
 
 <script src="script.js"></script>

@@ -1,4 +1,5 @@
-const $ = i => document.getElementById(i), WA = '51967629555';
+const $ = i => document.getElementById(i);
+const WA = '51967629555';
 
 const IMG = {
     calcio: 'img/calcio.png',
@@ -18,224 +19,733 @@ const IMG = {
     larva_deshidratada: 'img/larva_deshidratada.png',
     larcos: 'img/larcos.png',
     mice: 'img/mice_congelado.png',
-    incubadora_mediana:'img/incubadora_mediana.png',
-    incubadora_pequena:'img/incubadora_pequena.png',
+    incubadora_mediana: 'img/incubadora_mediana.png',
+    incubadora_pequena: 'img/incubadora_pequena.png',
     colageno_hidrolizado: 'img/colageno_hidrolizado.png',
     soldado_alimento: 'img/soldado_alimento.png',
     runner_comida: 'img/runner_comida.png',
-    lobster_alimento: 'img/lobster_alimento.png',
-
+    lobster_alimento: 'img/lobster_alimento.png'
 };
 
+// Catálogo Veterinario Especializado en Reptiles
 const PR = [
-    { n: 'Calcio', c: 'suplementos', p: 'S/ 80', i: 'calcio', t: 'El calcio mantiene huesos y caparazones fuertes y es clave para que las hembras formen huevos sanos.' },
-    { n: 'Luz UBV Tropical', c: 'luz', p: 'S/ 55', i: 'luz_ubv', t: 'Los reptiles diurnos necesitan luz UVB para producir vitamina D3 y aprovechar el calcio. Dales su sol, incluso bajo techo.' },
-    { n: 'Foco cerámico', c: 'luz', p: 'S/ 45', i: 'foco_ceramico', t: 'Emite calor infrarrojo sin luz visible, ideal para mantener la temperatura del terrario también de noche.' },
-    { n: 'Cable térmico', c: 'luz', p: 'S/ 45', i: 'cable_termico', t: 'Calor desde el sustrato para crear una zona templada en el terrario, sin luz que moleste el descanso.' },
-    { n: 'Luz UVA', c: 'luz', p: 'S/ 45', i: 'luz_uva', t: 'Una lámpara halógena UVA crea la zona de asoleo, donde tu reptil o tortuga se calienta y se activa.' },
-    { n: 'Bombilla nocturna', c: 'luz', p: 'S/ 45', i: 'bombilla_nocturna', t: 'Con una bombilla nocturna das calor y puedes observar a tu reptil de noche sin encender una luz blanca.' },
-    { n: 'Papilla para drosófilas', c: 'alimento', p: 'S/ 36', i: 'papilla_drosofilas', t: 'Las moscas de la fruta alimentan a crías de geckos y ranas. Con una papilla bien formulada, el cultivo se mantiene sano y constante.' },
-    { n: 'Alimento congelado', c: 'congelado', p: 'S/ 8', i: 'alimento_congelado', t: 'El alimento congelado se conserva bien y se ofrece descongelado, sin necesidad de presas vivas.' },
-    { n: 'Latas monoproteicas', c: 'alimento', p: 'S/ 25', i: 'latas_monoproteicas', t: 'Una sola fuente de proteína facilita saber qué le sienta bien a tu animal, y ayuda si tiene la digestión sensible.' },
-    { n: 'Pejerrey liofilizado', c: 'alimento', p: 'S/ 40', i: 'pejerrey_liofilizado', t: 'El liofilizado conserva el sabor y los nutrientes del pescado sin refrigeración, y el hervido previo lo deja listo para ofrecer.' },
-    { n: 'Incubadoras REPER', c: 'incubacion', p: 'S/ 750', i: 'incubadora_reper', t: 'Una temperatura estable decide si un huevo eclosiona. Controla cada grado con nuestras incubadoras.' },
-    { n: 'Insect Protein', c: 'alimento', p: 'S/ 65', i: 'insect_protein', t: 'Entre 75 y 85 g de proteína por cada 100 g, pensada para apoyar la reproducción.' },
-    { n: 'Insect Food', c: 'alimento', p: 'S/ 45', i: 'insect_food', t: '25 alimentos con probióticos, prebióticos, vitaminas y minerales en un solo balanceado.' },
-    { n: 'Ratonina REPER', c: 'alimento', p: 'S/ 12', i: 'ratonina_reper', t: 'Granos selectos pelletizados con 19,5 % de proteína para criar ratones bien alimentados.' },
-    { n: 'Larva deshidratada', c: 'alimento', p: 'S/ 65', i: 'larva_deshidratada', t: 'Proteína de insecto lista para servir y fácil de guardar.' },
-    { n: 'LARCOS', c: 'alimento', p: 'S/ 40', i: 'larcos', t: 'Pellet de mosca soldado para peces ornamentales, con harinas de alta calidad.' },
-    { n: 'incubadora mediana', c: 'incubacion', p: 'S/ 550', i: 'incubadora_mediana', t: 'Incubadora mediana con control de temperatura y humedad, ideal para incubar huevos de reptiles y aves.' },
-    { n: 'incubadora pequeña', c:'incubacion', p: 'S/ 350', i:'incubadora_pequena', t:'de la pequeña:  Incubadora automática de 18 huevos con pantalla LED, tapa transparente, volteo automático y control digital de temperatura. Compacta y fácil de usar'},
-    { n: 'Colágeno hidrolizado', c: 'suplementos', p: 'S/ 80', i: 'colageno_hidrolizado', t: 'El colágeno es una proteína esencial para la salud de la piel, articulaciones y tejidos conectivos de los reptiles. Nuestro colágeno hidrolizado es de alta calidad y fácil de digerir.' },
-   
-    //alimento vivo
-
-    { n: 'Larva de mosca soldado', c: 'alimento_vivo', p: 'S/ 35', i: 'soldado_alimento', t: 'Las larvas de mosca Larvas vivas de mosca soldado (Hermetia illucens), alimento vivo para reptiles, anfibios, aves y peces. La porción completa trae 1000 larvas; también en 1/2 porción (500) y en 1/4 de porción (aprox. 250). son una excelente fuente de proteína y calcio para reptiles y aves. Son fáciles de criar y mantener, y proporcionan un alimento vivo nutritivo y sostenible.' },
-    { n: 'Cucaracha Red Runner', c: 'alimento_vivo', p: 'S/ 30', i: 'runner_comida', t: 'Las cucarachas red runner (Shelfordella lateralis), alimento vivo para reptiles, anfibios y otros insectívoros. Elige la talla.er son un alimento vivo ideal para reptiles y anfibios. Son fáciles de criar y proporcionan una fuente rica en proteínas y nutrientes esenciales.' },
-    { n: 'Cucaracha Lobster', c: 'alimento_vivo', p: 'S/ 25', i: 'lobster_alimento', t: 'Las cucarachas Lobster son un alimento vivo ideal para Cucaracha lobster (Nauphoeta cinerea), alimento vivo para reptiles, anfibios y otros insectívoros. Elige la talla.reptiles y anfibios. Son fáciles de criar y proporcionan una fuente rica en proteínas y nutrientes esenciales.' }
-];
-
-const FE = [
-    { n: '3 de marzo: Día Mundial de la Vida Silvestre', m: 3, d: 3, t: 'Cada especie cumple un papel en su ecosistema. Cuidarlas empieza por conocerlas.' },
-    { n: '22 de mayo: Día de la Biodiversidad', m: 5, d: 22, t: 'Perú es uno de los países más biodiversos del planeta. Cuidar bien a tus animales exóticos es parte de cuidar esa riqueza.' },
-    { n: '23 de mayo: Día Mundial de las Tortugas', m: 5, d: 23, c: 'suplementos', t: 'Existen desde hace más de 200 millones de años. Su caparazón es parte del esqueleto, por eso necesitan calcio y luz UBV.' },
-    { n: '16 de julio: Día Mundial de la Serpiente', m: 7, d: 16, t: 'Las serpientes huelen con la lengua: al sacarla recogen partículas del aire y las llevan a su paladar.' },
-    { n: '14 de agosto: Día Mundial del Lagarto', m: 8, d: 14, c: 'luz', t: 'Hay miles de especies de lagartos. Muchos pueden soltar la cola para escapar y luego regenerar una nueva.' },
-    { n: '4 de octubre: Día Mundial de los Animales', m: 10, d: 4, c: 'todo', t: 'Un animal con buena nutrición, luz y temperatura correctas vive más y mejor. Eso buscamos en cada producto REPER.' },
-    { n: '21 de octubre: Día de los Reptiles', m: 10, d: 21, t: 'Cerca de 1 de cada 5 reptiles está amenazado de extinción. Conocerlos y cuidarlos bien marca la diferencia.' }
-];
-
-const CU = [
-    { n: 'Curiosidad', t: 'Los reptiles no producen su propio calor: dependen del ambiente para regular su temperatura.' },
-    { n: 'Curiosidad', c: 'incubacion', t: 'En los caimanes y en muchas tortugas, la temperatura del nido define si nacen machos o hembras.' },
-    { n: 'Curiosidad', t: 'Los caimanes reponen sus dientes durante toda la vida.' },
-    { n: 'Curiosidad', t: 'Muchos reptiles mudan la piel para crecer. Con la humedad adecuada, la muda sale completa.' },
-    { n: 'Curiosidad', c: 'alimento', t: 'Las larvas de mosca soldado convierten residuos orgánicos en proteína de alta calidad.' }
-];
-
-const R = [];
-[PR, FE, CU].forEach(a => a.forEach(item => R.push(item)));
-
-// Lista de imágenes festivas de ejemplo (puedes agregar más en img/festivo/1.png, 2.png, etc.)
-const FESTIVO_IMGS = [
-    'img/festivo/1.png',
-    'img/festivo/2.png',
-    'img/festivo/3.png'
-];
-
-let ri = Math.floor(Math.random() * R.length), rp = false;
-const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-function setR(i) {
-    ri = (i + R.length) % R.length;
-    $('rn').textContent = R[ri].n;
-    $('rv').style.display = R[ri].c ? '' : 'none';
-    $('rx').textContent = R[ri].t;
-    
-    // Seleccionar aleatoriamente una imagen de fondo difuminada de la carpeta festivo/
-    const randomFestImg = FESTIVO_IMGS[Math.floor(Math.random() * FESTIVO_IMGS.length)];
-    const rtBg = $('rtBg');
-    if (rtBg) {
-        rtBg.style.backgroundImage = `url('${randomFestImg}')`;
+    {
+        id: 'calcio_reper',
+        n: 'Calcio Puro con D3 Grado Veterinario',
+        c: 'suplementos',
+        p: 'S/ 80',
+        val: 80,
+        i: 'calcio',
+        spec: 'Saurios, Geckos y Tortugas',
+        badge: 'Prevención MBD',
+        t: 'Micro-pulverizado libre de fósforo enriquecido con vitamina D3. Esencial para la osificación, prevención de Enfermedad Ósea Metabólica (MBD/EOM) y viabilidad de cáscaras en hembras reproductoras.'
+    },
+    {
+        id: 'luz_ubv_tropical',
+        n: 'Lámpara UBV Tropical 20W/25W',
+        c: 'luz',
+        p: 'S/ 55',
+        val: 55,
+        i: 'luz_ubv',
+        spec: 'Reptiles Diurnos Tropicales',
+        badge: 'Fotobiología UBV',
+        t: 'Emisión focalizada en espectro 290–320 nm requerida para la síntesis endógena de colecalciferol (D3) y asimilación de calcio. Ideal para camaleones, lagartos y tortugas.'
+    },
+    {
+        id: 'foco_ceramico',
+        n: 'Emisor Térmico Cerámico Infrarrojo',
+        c: 'luz',
+        p: 'S/ 45',
+        val: 45,
+        i: 'foco_ceramico',
+        spec: 'Serpientes, Geckos y Varánidos',
+        badge: 'Gradiente Nocturno',
+        t: 'Genera calor infrarrojo de onda larga sin radiación lumínica. Mantiene la temperatura metabólica basal 24/7 sin desestabilizar el fotoperiodo ni el ciclo circadiano del reptil.'
+    },
+    {
+        id: 'cable_termico',
+        n: 'Cable Térmico con Doble Silicona',
+        c: 'luz',
+        p: 'S/ 45',
+        val: 45,
+        i: 'cable_termico',
+        spec: 'Reptiles Terrestres y Fosos',
+        badge: 'Calor Conductivo',
+        t: 'Proporciona calor por conducción desde la base del terrario. Esencial para estimular la motilidad gastrointestinal y digestión óptima en serpientes y geckos terrestres.'
+    },
+    {
+        id: 'luz_uva_halogeno',
+        n: 'Lámpara Halógena UVA Basking Spot',
+        c: 'luz',
+        p: 'S/ 45',
+        val: 45,
+        i: 'luz_uva',
+        spec: 'Pogonas, Iguanas y Tortugas',
+        badge: 'Zona de Asoleo',
+        t: 'Proyecta un gradiente térmico focal con radiación UVA. Indispensable para la percepción cromática tetra-cromática de los reptiles, estimulación del apetito y comportamiento natural de asoleo.'
+    },
+    {
+        id: 'bombilla_nocturna',
+        n: 'Bombilla Nocturna Moonlight Heat',
+        c: 'luz',
+        p: 'S/ 45',
+        val: 45,
+        i: 'bombilla_nocturna',
+        spec: 'Especies Nocturnas y Crepusculares',
+        badge: 'Calor sin Estrés',
+        t: 'Emisión de calor suave con tenue luz azul-púrpura que simula el claro de luna. Permite la monitorización etológica del reptil nocturno sin inducir estrés foto-lumínico.'
+    },
+    {
+        id: 'colageno_hidrolizado',
+        n: 'Colágeno Hidrolizado Veterinario',
+        c: 'suplementos',
+        p: 'S/ 80',
+        val: 80,
+        i: 'colageno_hidrolizado',
+        spec: 'Todo tipo de Reptiles',
+        badge: 'Ecdisis y Articulaciones',
+        t: 'Aminoácidos bioactivos de alta solubilidad. Facilita la muda de piel (ecdisis), regeneración de escamas, salud de plastrón y elasticidad articular en ejemplares juveniles o en recuperación.'
+    },
+    {
+        id: 'larva_mosca_soldado',
+        n: 'Larva Viva de Mosca Soldado (1000 u.)',
+        c: 'alimento_vivo',
+        p: 'S/ 35',
+        val: 35,
+        i: 'soldado_alimento',
+        spec: 'Pogonas, Camaleones y Geckos',
+        badge: 'Alto Calcio Natural',
+        t: 'Hermetia illucens criadas con estándares higiénicos. Ratio Ca:P naturalmente balanceado (1.5:1 a 2:1), ricas en ácido láurico antimicrobial. Disponibles en porciones de 250, 500 y 1000 larvas.'
+    },
+    {
+        id: 'cucaracha_red_runner',
+        n: 'Cucaracha Red Runner (Alimento Vivo)',
+        c: 'alimento_vivo',
+        p: 'S/ 30',
+        val: 30,
+        i: 'runner_comida',
+        spec: 'Saurios y Anfibios Insectívoros',
+        badge: 'Digestibilidad Superior',
+        t: 'Shelfordella lateralis de exoesqueleto blando que no causa impacción intestinal. Alto movimiento que desencadena el instinto predatorio. Seleccionadas por tallas desde crías hasta adultas.'
+    },
+    {
+        id: 'cucaracha_lobster',
+        n: 'Cucaracha Lobster (Alimento Vivo)',
+        c: 'alimento_vivo',
+        p: 'S/ 25',
+        val: 25,
+        i: 'lobster_alimento',
+        spec: 'Reptiles Insectívoros Medianos/Grandes',
+        badge: 'Aporte Proteico 36%',
+        t: 'Nauphoeta cinerea cultivadas en bioterio controlado. Textura idónea para dragones barbudos, geckos tokay y monitores que requieren presas energéticas y de gran palatabilidad.'
+    },
+    {
+        id: 'insect_food',
+        n: 'Insect Food REPER (Fórmula Gut-Loading)',
+        c: 'alimento',
+        p: 'S/ 45',
+        val: 45,
+        i: 'insect_food',
+        spec: 'Nutrición de Presas Vivas',
+        badge: 'Carga Intestinal Clínica',
+        t: 'Complejo balanceado con 25 nutrientes, prebióticos, probióticos y minerales quelados. Transfiere micronutrientes vitales directamente al reptil mediante la técnica de gut-loading.'
+    },
+    {
+        id: 'insect_protein',
+        n: 'Insect Protein Formula (75–85% Prot.)',
+        c: 'alimento',
+        p: 'S/ 65',
+        val: 65,
+        i: 'insect_protein',
+        spec: 'Hembras Gestantes y Crías',
+        badge: 'Alta Concentración',
+        t: 'Concentrado proteico purificado para animales en post-oviposición, pérdida de masa muscular o dietas reconstituyentes bajo supervisión clínica o en temporadas de reproducción.'
+    },
+    {
+        id: 'larva_deshidratada',
+        n: 'Larva Deshidratada de Grado Zoológico',
+        c: 'alimento',
+        p: 'S/ 65',
+        val: 65,
+        i: 'larva_deshidratada',
+        spec: 'Tortugas de Agua, Lagartos y Omnívoros',
+        badge: 'Conservación Segura',
+        t: 'Insectos seleccionados y deshidratados a baja temperatura para preservar ácidos grasos esenciales y aminoácidos sin riesgo de descomposición ni necesidad de refrigeración.'
+    },
+    {
+        id: 'papilla_drosofilas',
+        n: 'Papilla para Cultivo de Drosófilas',
+        c: 'alimento',
+        p: 'S/ 36',
+        val: 36,
+        i: 'papilla_drosofilas',
+        spec: 'Dendrobates, Geckos Enanos y Crías',
+        badge: 'Antifúngico Seguro',
+        t: 'Sustrato nutritivo enriquecido con inhibidores orgánicos de moho. Garantiza generaciones masivas y vigorosas de moscas de la fruta sin alas para neonatos y especies micro-herpetológicas.'
+    },
+    {
+        id: 'pejerrey_liofilizado',
+        n: 'Pejerrey Liofilizado de Mar Peruano',
+        c: 'alimento',
+        p: 'S/ 40',
+        val: 40,
+        i: 'pejerrey_liofilizado',
+        spec: 'Tortugas Acuáticas y Caimanes',
+        badge: 'Omega-3 Marino',
+        t: 'Liofilización al vacío tras cocción térmica. Elimina completamente la tiaminasa activa y parásitos marinos mientras mantiene calcio esquelético íntegro y sabor natural irresistible.'
+    },
+    {
+        id: 'latas_monoproteicas',
+        n: 'Latas Húmedas Monoproteicas',
+        c: 'alimento',
+        p: 'S/ 25',
+        val: 25,
+        i: 'latas_monoproteicas',
+        spec: 'Tupinambis, Varánidos y Omnívoros',
+        badge: 'Dieta de Exclusión',
+        t: 'Alimento húmedo estéril con una única fuente de proteína cárnica. Ideal para reptiles con intolerancias gastrointestinales, convalecientes o como suplemento reconstituyente.'
+    },
+    {
+        id: 'ratonina_reper',
+        n: 'Ratonina REPER (Alimento Bioterio)',
+        c: 'alimento',
+        p: 'S/ 12',
+        val: 12,
+        i: 'ratonina_reper',
+        spec: 'Cría de Roedores para Presas',
+        badge: 'Nutrición Base 19.5% Prot.',
+        t: 'Pellet balanceado formulated para roedores de bioterio. Garantiza que las presas destinadas a tus ofidios crezcan con perfiles nutricionales completos y vísceras saludables.'
+    },
+    {
+        id: 'incubadora_pequena',
+        n: 'Incubadora Digital Compacta REPER (18 Huevos)',
+        c: 'incubacion',
+        p: 'S/ 350',
+        val: 350,
+        i: 'incubadora_pequena',
+        spec: 'Geckos, Serpientes y Pequeños Saurios',
+        badge: 'Control Térmico PID',
+        t: 'Sistema automático con microcontrolador digital, pantalla LED, visualización periférica 360°, flujo de aire uniforme y estabilidad térmica con precisión de ±0.1 °C.'
+    },
+    {
+        id: 'incubadora_mediana',
+        n: 'Incubadora Mediana con Humidificación',
+        c: 'incubacion',
+        p: 'S/ 550',
+        val: 550,
+        i: 'incubadora_mediana',
+        spec: 'Tortugas, Pitones, Boas y Caimanes',
+        badge: 'Humedad & Grados Estables',
+        t: 'Control digital microclimático de temperatura y humedad relativa. Esencial para evitar la desecación de puestas herpetológicas o malformaciones embrionarias por gradientes inestables.'
+    },
+    {
+        id: 'incubadora_profesional',
+        n: 'Incubadora Profesional Master REPER',
+        c: 'incubacion',
+        p: 'S/ 750',
+        val: 750,
+        i: 'incubadora_reper',
+        spec: 'Criaderos Zoológicos y Especialistas',
+        badge: 'Capacidad Zoológica',
+        t: 'Construcción reforzada de alto aislamiento para incubación intensiva de múltiples especies de quelonios y ofidios. Control de temperatura multizona para determinación de sexo por TSD.'
     }
+];
+
+// Presas congeladas bioseguras
+const FZ = [
+    {
+        id: 'raton_congelado_adulto',
+        n: 'Ratón Adulto Ultracongelado (28–32 g)',
+        d: 'Presas producidas en bioterio cerrado, alimentadas con Ratonina REPER, sacrificadas éticamente con CO2 y congeladas a -20 °C. Cero riesgo de heridas por mordedura y libres de endoparásitos.',
+        i: 'mice',
+        t: [
+            ['1 unidad (Prueba)', 1, 8],
+            ['Pack de 10 unidades', 10, 70],
+            ['Pack de 36 unidades (Ahorro Criador)', 36, 234]
+        ]
+    }
+];
+
+// Consejos Clínicos y Efemérides Herpetológicas
+const VET_TIPS = [
+    {
+        n: 'Prevención de MBD (Enfermedad Ósea)',
+        c: 'suplementos',
+        t: 'El 80% de las consultas veterinarias en saurios se deben a deficiencia de calcio y luz UBV. Un suplemento sin fósforo es la mejor medicina preventiva.'
+    },
+    {
+        n: 'Importancia del Gut-Loading',
+        c: 'alimento',
+        t: 'Un insecto recién comprado tiene su tracto vacío. Si no lo alimentas con nutrientes 24h antes, tu reptil solo ingerirá quitina sin valor vitamínico.'
+    },
+    {
+        n: 'Gradiente de Termorregulación',
+        c: 'luz',
+        t: 'Sin calor adecuado en el "basking spot", las enzimas digestivas del reptil se inactivan, provocando fermentación y regurgitación del alimento.'
+    },
+    {
+        n: 'Ciclos de Muda (Ecdisis) y Humedad',
+        c: 'suplementos',
+        t: 'La retención de muda en gecos y serpientes causa constricción vascular y pérdida de falanges. Mantén siempre un refugio húmedo con musgo.'
+    },
+    {
+        n: 'Presas Vivas vs. Congeladas',
+        c: 'congelado',
+        t: 'Un roedor vivo acorralado puede morder la columna o los ojos de tu serpiente en segundos. Las presas descongeladas al baño maría son 100% seguras.'
+    },
+    {
+        n: 'Renovación de Focos UBV',
+        c: 'luz',
+        t: 'Las bombillas UBV continúan emitiendo luz visible aunque su radiación UV haya caducado. Es recomendable reemplazarlas cada 6 a 9 meses.'
+    },
+    {
+        n: '21 de octubre: Día de los Reptiles',
+        c: 'todo',
+        t: 'Cerca del 20% de los reptiles del mundo están amenazados. Cuidarlos bajo estándares zoológicos y nutrición científica promueve su conservación.'
+    }
+];
+
+// Generador de enlaces WhatsApp
+const link = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+
+// Estado global de la aplicación
+let currentCategory = 'todo';
+let searchQuery = '';
+let cart = [];
+
+// Inicialización de banner superior
+const bnEl = $('bn');
+if (bnEl && !bnEl.innerText.trim()) {
+    bnEl.innerHTML = `<span>🦎 <b>Especialistas Veterinarios en Reptiles</b> | Envíos a todo el Perú | WhatsApp: <b>967 629 555</b></span>`;
 }
 
-function showR(i) {
+// Banners rotativos de salud veterinaria
+let currentTipIdx = Math.floor(Math.random() * VET_TIPS.length);
+let tipPaused = false;
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function setTip(idx) {
+    currentTipIdx = (idx + VET_TIPS.length) % VET_TIPS.length;
+    const tip = VET_TIPS[currentTipIdx];
+    const rn = $('rn'), rx = $('rx'), rv = $('rv');
+    if (rn) rn.textContent = tip.n;
+    if (rx) rx.textContent = tip.t;
+    if (rv) rv.style.display = tip.c ? 'inline-flex' : 'none';
+}
+
+function showNextTip(idx) {
     const s = $('rs');
-    if (rm) return setR(i);
+    if (prefersReducedMotion || !s) return setTip(idx);
     s.classList.add('out');
-    setTimeout(() => { setR(i); s.classList.remove('out'); }, 350);
+    setTimeout(() => {
+        setTip(idx);
+        s.classList.remove('out');
+    }, 350);
 }
 
 const rvEl = $('rv');
 if (rvEl) {
     rvEl.onclick = () => {
-        const c = R[ri].c, b = { behavior: rm ? 'auto' : 'smooth' };
-        if (c == 'congelado') $('congelado').scrollIntoView(b);
-        else { cat = c || 'todo'; draw(); $('catalogo').scrollIntoView(b); }
+        const c = VET_TIPS[currentTipIdx].c;
+        const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+        if (c === 'congelado') {
+            $('congelado').scrollIntoView({ behavior });
+        } else {
+            currentCategory = c || 'todo';
+            updateCategoryButtons();
+            drawCatalog();
+            $('catalogo').scrollIntoView({ behavior });
+        }
     };
 }
 
-const rb = $('rb');
-if (rb) {
-    rb.onmouseenter = rb.onfocusin = () => rp = true;
-    rb.onmouseleave = rb.onfocusout = () => rp = false;
+const rbEl = $('rb');
+if (rbEl) {
+    rbEl.onmouseenter = rbEl.onfocusin = () => tipPaused = true;
+    rbEl.onmouseleave = rbEl.onfocusout = () => tipPaused = false;
 }
 
-setInterval(() => { 
-    if (!rp && !document.hidden) {
-        showR(Math.floor(Math.random() * R.length));
-    } 
-}, 6500);
-setR(ri);
+setInterval(() => {
+    if (!tipPaused && !document.hidden) {
+        showNextTip(Math.floor(Math.random() * VET_TIPS.length));
+    }
+}, 7000);
+setTip(currentTipIdx);
 
-// Carrusel automático del Hero
+// Carrusel de Hero
 const carouselImages = document.querySelectorAll('.hero-carousel img.carousel-img');
-const badgeTextEl = document.getElementById('heroBadgeText');
-
+const badgeTextEl = $('heroBadgeText');
 if (carouselImages.length > 0) {
-    let currentIdx = 0;
+    let currentCarIdx = 0;
     setInterval(() => {
-        carouselImages[currentIdx].classList.remove('active');
-        currentIdx = (currentIdx + 1) % carouselImages.length;
-        carouselImages[currentIdx].classList.add('active');
-        
+        carouselImages[currentCarIdx].classList.remove('active');
+        currentCarIdx = (currentCarIdx + 1) % carouselImages.length;
+        carouselImages[currentCarIdx].classList.add('active');
         if (badgeTextEl) {
-            badgeTextEl.innerHTML = carouselImages[currentIdx].getAttribute('data-texto');
+            badgeTextEl.innerHTML = carouselImages[currentCarIdx].getAttribute('data-texto');
         }
-    }, 4000);
+    }, 4500);
 }
 
-const FZ = [{
-    n: 'Ratón adulto congelado',
-    d: 'Ratones adultos de 28 a 32 g cada uno, listos para descongelar y ofrecer.',
-    i: 'mice',
-    t: [['1 unidad', 1, 8], ['Pack de 10', 10, 70], ['Pack de 36', 36, 234]]
-}];
-
-const link = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-
+// Renderizado de Alimento Congelado
 const fzEl = $('fz');
 if (fzEl) {
     fzEl.innerHTML = FZ.map(p => `
         <article class="fz">
-            <img src="${IMG[p.i] || 'img/placeholder.png'}" alt="${p.n}" loading="lazy">
+            <img src="${IMG[p.i] || 'img/mice_congelado.png'}" alt="${p.n}" loading="lazy">
             <div class="fb">
+                <span class="tag-accent" style="width:fit-content">Cadena de Frío Garantizada</span>
                 <h3>${p.n}</h3>
                 <p>${p.d}</p>
                 <ul class="tr">
-                    ${p.t.map(([a, q, b]) => `<li><span>${a}${q > 1 ? `<small>S/ ${(b / q).toFixed(2)} cada uno</small>` : ''}</span><b>S/ ${b}</b></li>`).join('')}
+                    ${p.t.map(([label, qty, price]) => `
+                        <li>
+                            <span>${label}${qty > 1 ? `<small>S/ ${(price / qty).toFixed(2)} por unidad</small>` : ''}</span>
+                            <b>S/ ${price}</b>
+                        </li>
+                    `).join('')}
                 </ul>
-                <div><a class="b" target="_blank" rel="noopener" href="${link('Hola REPER, quiero consultar por: ' + p.n)}">Pedir</a></div>
-            </div>
-        </article>
-    `).join('');
-}
-
-let cat = 'todo';
-function draw() {
-    const gr = $('gr');
-    if (!gr) return;
-    const items = cat === 'todo' ? PR : PR.filter(p => p.c === cat);
-    gr.innerHTML = items.map(p => `
-        <article class="cd">
-            <div class="ph">
-                <img src="${IMG[p.i] || 'img/placeholder.png'}" alt="${p.n}" loading="lazy">
-            </div>
-            <div class="cb">
-                <h3>${p.n}</h3>
-                <p>${p.t}</p>
-                <div class="ft">
-                    <span class="pr">${p.p || 'S/ 0'}</span>
-                    <a class="b s" target="_blank" rel="noopener" href="${link('Hola REPER, quiero consultar por: ' + p.n)}">Pedir</a>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                    <button class="b" onclick="addCustomProductToCart('${p.id}', '${p.n}', 70, '${IMG[p.i]}')">
+                        + Añadir Pack de 10 a lista
+                    </button>
+                    <a class="b o s" target="_blank" rel="noopener" href="${link('Hola REPER, quiero consultar por disponibilidad y envíos de: ' + p.n)}">
+                        Consultar por WhatsApp
+                    </a>
                 </div>
             </div>
         </article>
     `).join('');
 }
 
-const ch = $('ch');
-if (ch) {
-    const categories = [
-        { id: 'todo', label: 'Todo' },
-        { id: 'alimento', label: 'Alimento' },
-        { id: 'alimento_vivo', label: 'Alimento Vivo' },
-        { id: 'suplementos', label: 'Suplementos' },
-        { id: 'luz', label: 'Luz y Calor' },
-        { id: 'incubacion', label: 'Incubación' },
-       
-    ];
-    ch.innerHTML = categories.map(c => `<button class="${c.id === cat ? 'on' : ''}" data-cat="${c.id}">${c.label}</button>`).join('');
-    ch.onclick = e => {
-        if (e.target.dataset.cat) {
-            cat = e.target.dataset.cat;
-            ch.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.cat === cat));
-            draw();
+// Categorías del Catálogo
+const CATEGORIES = [
+    { id: 'todo', label: 'Todo el Catálogo' },
+    { id: 'suplementos', label: 'Suplementos & Calcio' },
+    { id: 'luz', label: 'Iluminación UBV & Calor' },
+    { id: 'alimento_vivo', label: 'Alimento Vivo' },
+    { id: 'alimento', label: 'Nutrición & Gut-Loading' },
+    { id: 'incubacion', label: 'Incubación & Manejo' }
+];
+
+function updateCategoryButtons() {
+    const ch = $('ch');
+    if (!ch) return;
+    ch.querySelectorAll('button').forEach(btn => {
+        btn.classList.toggle('on', btn.dataset.cat === currentCategory);
+    });
+}
+
+const chEl = $('ch');
+if (chEl) {
+    chEl.innerHTML = CATEGORIES.map(c => `
+        <button class="${c.id === currentCategory ? 'on' : ''}" data-cat="${c.id}">${c.label}</button>
+    `).join('');
+
+    chEl.onclick = e => {
+        const btn = e.target.closest('button');
+        if (btn && btn.dataset.cat) {
+            currentCategory = btn.dataset.cat;
+            updateCategoryButtons();
+            drawCatalog();
         }
     };
 }
 
-// Evento para los clics en las imágenes de Luz UBV para llevar al catálogo filtrado en Luz y Calor
-document.querySelectorAll('.ubv-link').forEach(linkEl => {
+// Filtrado y Renderizado del Catálogo
+function drawCatalog() {
+    const gr = $('gr');
+    const resultsMeta = $('resultsMeta');
+    const noResults = $('noResults');
+    if (!gr) return;
+
+    let items = PR;
+
+    // Filtro por categoría
+    if (currentCategory !== 'todo') {
+        items = items.filter(p => p.c === currentCategory);
+    }
+
+    // Filtro por búsqueda
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+        items = items.filter(p => 
+            p.n.toLowerCase().includes(q) ||
+            p.t.toLowerCase().includes(q) ||
+            (p.spec && p.spec.toLowerCase().includes(q)) ||
+            (p.badge && p.badge.toLowerCase().includes(q))
+        );
+    }
+
+    // Actualizar metadata de resultados
+    if (resultsMeta) {
+        const catObj = CATEGORIES.find(c => c.id === currentCategory);
+        const catName = catObj ? catObj.label : 'Productos';
+        resultsMeta.textContent = `Mostrando ${items.length} ${items.length === 1 ? 'producto' : 'productos'} en ${catName}${q ? ` para "${searchQuery}"` : ''}`;
+    }
+
+    if (items.length === 0) {
+        gr.innerHTML = '';
+        if (noResults) noResults.style.display = 'block';
+        return;
+    }
+
+    if (noResults) noResults.style.display = 'none';
+
+    gr.innerHTML = items.map(p => `
+        <article class="cd" data-id="${p.id}">
+            <div class="ph">
+                <img src="${IMG[p.i] || 'img/placeholder.png'}" alt="${p.n}" loading="lazy">
+                <div class="card-badges">
+                    <span class="badge-tag accent">${p.badge || 'Veterinario'}</span>
+                </div>
+            </div>
+            <div class="cb">
+                <div class="cb-top">
+                    <span class="species-indicator">🦎 ${p.spec || 'Reptiles'}</span>
+                    <h3>${p.n}</h3>
+                </div>
+                <p>${p.t}</p>
+                <div class="ft">
+                    <div class="price-row">
+                        <span class="pr">${p.p}</span>
+                        <span class="price-unit">por mayor y menor</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-add-cart" onclick="addToCart('${p.id}')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                            <span>Añadir a lista</span>
+                        </button>
+                        <a class="btn-direct-wa" target="_blank" rel="noopener" title="Pedir este producto directamente" href="${link(`Hola REPER, deseo consultar y pedir el producto veterinario: ${p.n} (${p.p})`)}">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.17c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.14.1-3.32-.8-2.79-1.15-4.57-4.01-4.71-4.2-.14-.19-1.13-1.5-1.13-2.86 0-1.36.71-2.03.96-2.31.25-.28.55-.35.73-.35.18 0 .37.01.53.02.17.01.4-.06.63.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.3.48-.15.17-.31.38-.45.51-.15.15-.3.32-.13.62.17.3.77 1.27 1.66 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.18-.19.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.79.84 2.1 1 .31.15.51.23.59.36.07.14.07.79-.17 1.47z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+    `).join('');
+}
+
+// Control de búsqueda en vivo
+const searchInput = $('searchInput');
+const clearSearchBtn = $('clearSearch');
+let searchDebounceTimer;
+
+if (searchInput) {
+    searchInput.addEventListener('input', e => {
+        clearTimeout(searchDebounceTimer);
+        searchQuery = e.target.value;
+        if (clearSearchBtn) {
+            clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+        }
+        searchDebounceTimer = setTimeout(() => {
+            drawCatalog();
+        }, 200);
+    });
+}
+
+if (clearSearchBtn) {
+    clearSearchBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.style.display = 'none';
+        drawCatalog();
+    });
+}
+
+const resetFiltersBtn = $('resetFiltersBtn');
+if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+        currentCategory = 'todo';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        if (clearSearchBtn) clearSearchBtn.style.display = 'none';
+        updateCategoryButtons();
+        drawCatalog();
+    });
+}
+
+// Enlaces UBV filtrantes
+document.querySelectorAll('.ubv-link, .ubv-filter-btn').forEach(linkEl => {
     linkEl.onclick = e => {
         e.preventDefault();
-        cat = 'luz';
-        ch.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.cat === 'luz'));
-        draw();
-        $('catalogo').scrollIntoView({ behavior: rm ? 'auto' : 'smooth' });
+        currentCategory = 'luz';
+        updateCategoryButtons();
+        drawCatalog();
+        $('catalogo').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     };
 });
 
-if ($('wa3'))$('wa3').href = link('Hola REPER, quiero consultar por los productos de importación');
-if ($('wa0'))$('wa0').href = link('Hola REPER, quiero hacer un pedido');
-if ($('wa1'))$('wa1').href = link('Hola REPER, quiero hacer un pedido');
-if ($('wa2'))$('wa2').href = link('Hola REPER, quiero hacer un pedido');
-if ($('wa-float'))$('wa-float').href = link('Hola REPER, quiero hacer un pedido');
+// Sistema de Pedido / Carrito Veterinario
+function addToCart(productId) {
+    const prod = PR.find(p => p.id === productId);
+    if (!prod) return;
 
-const kEl = $('k');
-if (kEl) kEl.innerHTML = '<span class="flag"></span> Hecho en Perú';
+    const existing = cart.find(item => item.id === productId);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({
+            id: prod.id,
+            name: prod.n,
+            price: prod.val,
+            priceFormatted: prod.p,
+            img: IMG[prod.i] || 'img/placeholder.png',
+            qty: 1
+        });
+    }
 
-// Control de modo claro / oscuro
+    renderCart();
+    openCartDrawer();
+}
+
+function addCustomProductToCart(id, name, price, imgUrl) {
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({
+            id: id,
+            name: name,
+            price: price,
+            priceFormatted: `S/ ${price}`,
+            img: imgUrl,
+            qty: 1
+        });
+    }
+    renderCart();
+    openCartDrawer();
+}
+
+function changeQty(productId, delta) {
+    const item = cart.find(i => i.id === productId);
+    if (!item) return;
+
+    item.qty += delta;
+    if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+    }
+    renderCart();
+}
+
+function renderCart() {
+    const cartCountEl = $('cartCount');
+    const cartItemsEl = $('cartItems');
+    const cartFooterEl = $('cartFooter');
+    const cartTotalEl = $('cartTotal');
+    const sendCartWaBtn = $('sendCartWaBtn');
+
+    const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+    const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+    if (cartCountEl) cartCountEl.textContent = totalQty;
+
+    if (!cartItemsEl) return;
+
+    if (cart.length === 0) {
+        cartItemsEl.innerHTML = `
+            <div class="cart-empty">
+                <p>Tu lista de pedido está vacía</p>
+                <span>Explora el catálogo y agrega productos para armar tu cotización veterinaria personalizada.</span>
+            </div>
+        `;
+        if (cartFooterEl) cartFooterEl.style.display = 'none';
+        return;
+    }
+
+    if (cartFooterEl) cartFooterEl.style.display = 'block';
+    if (cartTotalEl) cartTotalEl.textContent = `S/ ${totalPrice.toFixed(2)}`;
+
+    cartItemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <span class="cart-item-price">${item.priceFormatted}</span>
+            </div>
+            <div class="cart-stepper">
+                <button onclick="changeQty('${item.id}', -1)" aria-label="Disminuir cantidad">-</button>
+                <span>${item.qty}</span>
+                <button onclick="changeQty('${item.id}', 1)" aria-label="Aumentar cantidad">+</button>
+            </div>
+        </div>
+    `).join('');
+
+    // Preparar mensaje de WhatsApp con el pedido estructurado
+    let orderMsg = `Hola REPER, deseo cotizar y hacer el siguiente pedido veterinario para reptiles:\n\n`;
+    cart.forEach((item, index) => {
+        orderMsg += `${index + 1}. ${item.name} x${item.qty} (S/ ${(item.price * item.qty).toFixed(2)})\n`;
+    });
+    orderMsg += `\n*Subtotal Estimado: S/ ${totalPrice.toFixed(2)}*\n`;
+    orderMsg += `Por favor confirmen stock, costos de envío a mi ciudad y asesoría técnica. ¡Gracias!`;
+
+    if (sendCartWaBtn) {
+        sendCartWaBtn.href = link(orderMsg);
+    }
+}
+
+// Manejo del Drawer del Carrito
+const cartDrawer = $('cartDrawer');
+const cartOverlay = $('cartOverlay');
+const cartTrigger = $('cartTrigger');
+const cartClose = $('cartClose');
+
+function openCartDrawer() {
+    if (cartDrawer) cartDrawer.classList.add('open');
+    if (cartOverlay) cartOverlay.classList.add('open');
+}
+
+function closeCartDrawer() {
+    if (cartDrawer) cartDrawer.classList.remove('open');
+    if (cartOverlay) cartOverlay.classList.remove('open');
+}
+
+if (cartTrigger) cartTrigger.addEventListener('click', openCartDrawer);
+if (cartClose) cartClose.addEventListener('click', closeCartDrawer);
+if (cartOverlay) cartOverlay.addEventListener('click', closeCartDrawer);
+
+// Menú Móvil Hamburger
+const menuToggle = $('menuToggle');
+const mobileNav = $('mobileNav');
+
+if (menuToggle && mobileNav) {
+    menuToggle.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        menuToggle.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    mobileNav.querySelectorAll('.m-link').forEach(linkEl => {
+        linkEl.addEventListener('click', () => {
+            mobileNav.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+        });
+    });
+}
+
+// Acordeón Interactivo de FAQ
+document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const parent = btn.parentElement;
+        const isActive = parent.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+        if (!isActive) {
+            parent.classList.add('active');
+        }
+    });
+});
+
+// Enlaces directos a WhatsApp
+if ($('wa0')) $('wa0').href = link('Hola REPER, quiero consultar con un especialista sobre la salud y productos para mi reptil');
+if ($('wa1')) $('wa1').href = link('Hola REPER, quiero coordinar un pedido veterinario y consultar sobre envíos');
+if ($('wa2')) $('wa2').href = link('Hola REPER, quiero consultar por productos veterinarios para reptiles');
+if ($('wa3')) $('wa3').href = link('Hola REPER, solicito lista de precios por mayor para clínicas y criaderos');
+if ($('waMobile')) $('waMobile').href = link('Hola REPER, deseo asesoría técnica y hacer un pedido');
+if ($('waUbv')) $('waUbv').href = link('Hola REPER, deseo saber qué lámpara UBV o calor es la adecuada para mi reptil');
+if ($('wa-float')) $('wa-float').href = link('Hola REPER, tengo una consulta sobre productos para mi reptil');
+
+// Control de Tema Claro / Oscuro
 function setTema(t) {
     document.documentElement.setAttribute('data-tema', t);
     localStorage.setItem('reper_tema', t);
@@ -245,21 +755,24 @@ function setTema(t) {
 const sw = $('sw');
 if (sw) {
     sw.onclick = e => {
-        const tema = e.target.dataset.tema;
-        if (tema) setTema(tema);
+        const btn = e.target.closest('button');
+        if (btn && btn.dataset.tema) setTema(btn.dataset.tema);
     };
 }
 
 const savedTema = localStorage.getItem('reper_tema') || 'base';
 setTema(savedTema);
-draw();
 
-// Control del botón flotante "Volver arriba"
+// Botón "Volver arriba"
 const scrollTopBtn = $('scrollTopBtn');
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
+    if (window.scrollY > 350) {
         scrollTopBtn.classList.add('show');
     } else {
         scrollTopBtn.classList.remove('show');
     }
 });
+
+// Render inicial
+drawCatalog();
+renderCart();
