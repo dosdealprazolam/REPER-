@@ -496,9 +496,6 @@ function drawCatalog() {
         <article class="cd" data-id="${p.id}">
             <div class="ph">
                 <img src="${IMG[p.i] || 'img/placeholder.png'}" alt="${p.n}" loading="lazy">
-                <div class="card-badges">
-                    <span class="badge-tag accent">${p.badge || 'Veterinario'}</span>
-                </div>
             </div>
             <div class="cb">
                 <div class="cb-top">
@@ -514,7 +511,8 @@ function drawCatalog() {
                     <div class="card-actions">
                         <button class="btn-add-cart" onclick="addToCart('${p.id}')">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-                            <span>Añadir a lista</span>
+                            <span class="txt-desktop">Añadir a lista</span>
+                            <span class="txt-mobile">Añadir</span>
                         </button>
                         <a class="btn-direct-wa" target="_blank" rel="noopener" title="Pedir este producto directamente" href="${link(`Hola REPER, deseo consultar y pedir el producto veterinario: ${p.n} (${p.p})`)}">
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.17c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.14.1-3.32-.8-2.79-1.15-4.57-4.01-4.71-4.2-.14-.19-1.13-1.5-1.13-2.86 0-1.36.71-2.03.96-2.31.25-.28.55-.35.73-.35.18 0 .37.01.53.02.17.01.4-.06.63.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.3.48-.15.17-.31.38-.45.51-.15.15-.3.32-.13.62.17.3.77 1.27 1.66 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.18-.19.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.79.84 2.1 1 .31.15.51.23.59.36.07.14.07.79-.17 1.47z"/></svg>
@@ -704,9 +702,24 @@ if (cartTrigger) cartTrigger.addEventListener('click', openCartDrawer);
 if (cartClose) cartClose.addEventListener('click', closeCartDrawer);
 if (cartOverlay) cartOverlay.addEventListener('click', closeCartDrawer);
 
-// Menú Móvil Hamburger
+// Menú Móvil Hamburger y Búsqueda Rápida
 const menuToggle = $('menuToggle');
 const mobileNav = $('mobileNav');
+const mobileSearchBtn = $('mobileSearchBtn');
+
+if (mobileSearchBtn) {
+    mobileSearchBtn.addEventListener('click', () => {
+        if (mobileNav && mobileNav.classList.contains('open')) {
+            mobileNav.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }
+        $('catalogo').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        setTimeout(() => {
+            if (searchInput) searchInput.focus();
+        }, 350);
+    });
+}
 
 if (menuToggle && mobileNav) {
     menuToggle.addEventListener('click', () => {
@@ -720,6 +733,18 @@ if (menuToggle && mobileNav) {
             mobileNav.classList.remove('open');
             menuToggle.classList.remove('open');
             menuToggle.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    mobileNav.querySelectorAll('.m-cat-link').forEach(catBtn => {
+        catBtn.addEventListener('click', () => {
+            currentCategory = catBtn.dataset.cat || 'todo';
+            updateCategoryButtons();
+            drawCatalog();
+            mobileNav.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            $('catalogo').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
     });
 }

@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
 <!-- Datos Estructurados JSON-LD -->
@@ -56,15 +56,20 @@
     <!-- Navegación de escritorio -->
     <nav class="nav-desktop" aria-label="Menú principal">
       <a href="#catalogo">Catálogo Veterinario</a>
-      <a href="#protocolos">Guía de Salud</a>
       <a href="#ubv">Fotobiología UBV</a>
       <a href="#congelado">Presas Bioseguras</a>
+      <a href="#faq">Preguntas Frecuentes</a>
       <a href="#importaciones">Importaciones</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Sedes & Contacto</a>
     </nav>
 
     <div class="header-actions">
+      <!-- Botón de búsqueda rápida en móvil -->
+      <button class="mobile-search-btn" id="mobileSearchBtn" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+
       <!-- Botón de apertura de cotizador / pedido -->
       <button class="cart-trigger" id="cartTrigger" aria-label="Ver lista de pedido">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -86,15 +91,26 @@
 
   <!-- Menú móvil desplegable -->
   <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-cats">
+      <span class="mobile-nav-label">Categorías</span>
+      <div class="mobile-cat-pills">
+        <button class="m-cat-link" data-cat="todo">Todo</button>
+        <button class="m-cat-link" data-cat="suplementos">Suplementos</button>
+        <button class="m-cat-link" data-cat="luz">Luz UBV y Calor</button>
+        <button class="m-cat-link" data-cat="alimento_vivo">Alimento Vivo</button>
+        <button class="m-cat-link" data-cat="alimento">Nutrición</button>
+        <button class="m-cat-link" data-cat="incubacion">Incubación</button>
+      </div>
+    </div>
     <a href="#catalogo" class="m-link">Catálogo Veterinario</a>
-    <a href="#protocolos" class="m-link">Guía y Protocolos de Salud</a>
     <a href="#ubv" class="m-link">Fotobiología UBV</a>
     <a href="#congelado" class="m-link">Presas Bioseguras</a>
+    <a href="#faq" class="m-link">Preguntas Frecuentes</a>
     <a href="#importaciones" class="m-link">Importaciones a Granel</a>
     <a href="#nosotros" class="m-link">Garantía Veterinaria</a>
     <a href="#contacto" class="m-link">Sedes y Contacto</a>
     <div class="mobile-nav-footer">
-      <a class="b" id="waMobile" target="_blank" rel="noopener">Consultar a un especialista</a>
+      <a class="b w-100" id="waMobile" target="_blank" rel="noopener">Consultar a un especialista</a>
     </div>
   </div>
 </header>
@@ -104,10 +120,6 @@
   <div class="hero">
     <div class="w hg">
       <div>
-        <div class="k-wrap">
-          <span class="k" id="k"><span class="flag"></span> Formulación Veterinaria 100% Peruana</span>
-          <span class="k-tag">Especialistas en Reptiles</span>
-        </div>
         <h1>Nutrición clínica y salud veterinaria para tus reptiles</h1>
         <p class="lead">Formulaciones bioactivas, suplementación con grado veterinario, fotobiología UBV y presas bioseguras. Creado para criadores, herpetólogos, clínicas y cuidadores responsables en todo el Perú.</p>
         
@@ -234,41 +246,9 @@
     </div>
   </section>
 
-  <!-- Sección Protocolos Veterinarios y Cuidado en Casa -->
-  <section id="protocolos" style="padding-top:40px">
+  <!-- Sección de Preguntas Frecuentes Veterinarias -->
+  <section id="faq" style="padding-top:40px">
     <div class="w">
-      <div class="section-title-wrap text-center">
-        <span class="tag-accent">Guía Clínica</span>
-        <h2>Pilares Veterinarios para la Salud del Reptil</h2>
-        <p class="sub" style="margin: 8px auto 32px; text-align: center;">4 factores esenciales que todo tutor y criador de herpetofauna debe supervisar diariamente.</p>
-      </div>
-
-      <div class="protocols-grid">
-        <div class="protocol-card">
-          <div class="p-icon">🦴</div>
-          <h3>1. Ratio Calcio:Fósforo (2:1)</h3>
-          <p>Un exceso de fósforo bloquea la captación de calcio. Usa nuestro Calcio puro sin fósforo en animales con dieta de insectos, y enriquece siempre las presas con técnica de <i>gut-loading</i> previo.</p>
-        </div>
-
-        <div class="protocol-card">
-          <div class="p-icon">☀️</div>
-          <h3>2. Gradiente Térmico & Basking</h3>
-          <p>Los reptiles son ectotermos: su sistema digestivo e inmunológico se detiene si no alcanzan su temperatura óptima de preferencia. Crea una zona caliente de asoleo y un extremo fresco de refugio.</p>
-        </div>
-
-        <div class="protocol-card">
-          <div class="p-icon">💧</div>
-          <h3>3. Hidratación & Ecdisis (Muda)</h3>
-          <p>La retención de muda en dedos y cola causa necrosis. Proporciona microclimas húmedos en el terrario y apoya la salud de la piel con nuestro colágeno hidrolizado veterinario.</p>
-        </div>
-
-        <div class="protocol-card">
-          <div class="p-icon">🛡️</div>
-          <h3>4. Bioseguridad & Cuarentena</h3>
-          <p>Evita presas de procedencia desconocida. Limpia comederos y bebederos periódicamente y monitorea heces para descartar coccidios, criptosporidios y flagelados.</p>
-        </div>
-      </div>
-
       <!-- Acordeón interactivo de Preguntas Frecuentes Veterinarias -->
       <div class="faq-container">
         <h3 class="faq-title">Preguntas Frecuentes sobre Nutrición y Manejo</h3>
@@ -395,7 +375,7 @@
       <span><a href="#catalogo">Suplementación & Calcio</a></span>
       <span><a href="#ubv">Iluminación UBV y Calor</a></span>
       <span><a href="#congelado">Alimento Congelado Bioseguro</a></span>
-      <span><a href="#protocolos">Protocolos de Salud MBD</a></span>
+      <span><a href="#faq">Preguntas Frecuentes</a></span>
     </div>
     <div class="footer-col contact-col">
       <b>Contacto Directo</b>
