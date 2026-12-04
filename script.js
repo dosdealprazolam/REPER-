@@ -313,12 +313,6 @@ let currentCategory = 'todo';
 let searchQuery = '';
 let cart = [];
 
-// Inicialización de banner superior
-const bnEl = $('bn');
-if (bnEl && !bnEl.innerText.trim()) {
-    bnEl.innerHTML = `<span>🦎 <b>Especialistas Veterinarios en Reptiles</b> | Envíos a todo el Perú | WhatsApp: <b>967 629 555</b></span>`;
-}
-
 // Banners rotativos de salud veterinaria
 let currentTipIdx = Math.floor(Math.random() * VET_TIPS.length);
 let tipPaused = false;
@@ -801,3 +795,16 @@ window.addEventListener('scroll', () => {
 // Render inicial
 drawCatalog();
 renderCart();
+
+// Duplicar nodos de .brands-track para bucle marquee infinito
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.querySelector('.brands-track');
+    if (track) {
+        const items = Array.from(track.children);
+        items.forEach(node => {
+            const clone = node.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+        });
+    }
+});
